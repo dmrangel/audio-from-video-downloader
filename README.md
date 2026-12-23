@@ -66,6 +66,24 @@ python main.py
 
 O mp3 é salvo em `downloads/`, na raiz do projeto.
 
+## Usando com Docker
+
+Se preferir não instalar Python, dá pra rodar tudo num container. Precisa do [Docker](https://docs.docker.com/engine/install/) instalado.
+
+Crie a imagem (só na primeira vez, ou depois de mudar o código):
+
+```bash
+docker build -t audio-dl .
+```
+
+Baixe passando o link. O `-v` liga a pasta `downloads/` do projeto à pasta onde o container salva o mp3:
+
+```bash
+docker run --rm -v "$PWD/downloads:/app/downloads" audio-dl "https://www.youtube.com/watch?v=..."
+```
+
+Pra digitar o link depois que ele abrir, troque `--rm` por `--rm -it` e não passe o link. No PowerShell do Windows, use `${PWD}` no lugar de `$PWD`.
+
 ## Sites suportados
 
 Qualquer site suportado pelo [yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) (YouTube, SoundCloud, Instagram, TikTok, Vimeo, etc).
